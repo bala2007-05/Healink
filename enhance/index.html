@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDrip | Intelligent IV Monitoring</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced Nurse Portal Styles */
+        .nurse-portal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .nurse-portal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: modalFadeIn 0.3s ease-out;
+            overflow: hidden;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .portal-header {
+            background: linear-gradient(135deg, #4a90e2, #5e72e4);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .portal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .portal-header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .portal-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .portal-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #718096;
+        }
+        
+        .portal-tab.active {
+            color: #4a90e2;
+            border-bottom: 2px solid #4a90e2;
+        }
+        
+        .portal-body {
+            padding: 25px;
+        }
+        
+        .portal-form {
+            display: none;
+        }
+        
+        .portal-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .remember-me input {
+            margin-right: 10px;
+        }
+        
+        .btn-portal {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4a90e2, #5e72e4);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-portal:hover {
+            background: linear-gradient(135deg, #3a7bd5, #4a5bd4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .portal-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        
+        .portal-footer a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .close-portal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .close-portal:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+        
+        /* Nav Portal Button */
+        .nav-portal {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .nav-portal:hover {
+            background: linear-gradient(135deg, #00a884, #00b5ad);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        }
+
+        .secondary-cta {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+            border: none;
+        }
+
+        .secondary-cta:hover {
+            background: linear-gradient(135deg, #5d4aec, #8c7ae6);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="medical-navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="images/logoo.jpg" alt="SmartDrip" class="logo-icon">
+                <span class="brand-name">SmartDrip</span>
+                <span class="brand-tagline">Medical Technologies</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="technology.html">Technology</a>
+                <a href="about.html">About Us</a>
+                <a href="#" class="contact-modal-trigger">Contact Us</a>
+                <a href="#" id="nursePortalBtn" class="nav-portal">
+                    <i class="fas fa-user-nurse"></i> Nurse Portal
+                </a>
+                <a href="demo-request.html" class="nav-cta" style="
+                    background: linear-gradient(135deg, #e17055, #ff7675);
+                    color: white;
+                    padding: 12px 25px;
+                    border-radius: 30px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: all 0.3s;
+                    font-weight: 600;
+                    box-shadow: 0 4px 15px rgba(225, 112, 85, 0.3);
+                    border: none;
+                ">Request Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nurse Portal Modal -->
+    <div id="nursePortalModal" class="nurse-portal-modal">
+        <div class="nurse-portal-content">
+            <span class="close-portal">&times;</span>
+            <div class="portal-header">
+                <h3>Nurse Portal</h3>
+                <p>Secure access to patient IV monitoring</p>
+            </div>
+            
+            <div class="portal-tabs">
+                <div class="portal-tab active" data-tab="login">Login</div>
+                <div class="portal-tab" data-tab="signup">Register</div>
+            </div>
+            
+            <div class="portal-body">
+                <form id="portalLoginForm" class="portal-form active">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    
+                    <button type="submit" class="btn-portal">Login</button>
+                    
+                    <div class="portal-footer">
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                </form>
+                
+                <form id="portalSignupForm" class="portal-form">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nurseId">Nurse ID/License</label>
+                        <input type="text" id="nurseId" class="form-control" placeholder="Enter your professional ID" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-portal">Register</button>
+                    
+                    <div class="portal-footer">
+                        Already have an account? <a href="#" class="switch-to-login">Login here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="medical-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Revolutionizing IV Therapy Monitoring</h1>
+                <p class="hero-subtitle">AI-powered precision for safer, more efficient intravenous treatments</p>
+                <div class="hero-cta-group">
+                    <a href="#" class="primary-cta" style="
+                        background: linear-gradient(135deg, #0984e3, #74b9ff);
+                        color: white;
+                        padding: 12px 25px;
+                        border-radius: 30px;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        transition: all 0.3s;
+                        font-weight: 600;
+                        box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3);
+                        border: none;
+                    ">
+                        <i class="fas fa-video"></i> Watch Overview
+                    </a>
+                    <a href="#" class="secondary-cta">
+                        <i class="fas fa-file-medical"></i> Clinical Evidence
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="images/hero-pg.jpg" alt="SmartDrip IV Monitoring System" class="hero-image">
+                <div class="status-overlay">
+                    <div class="status-item active">
+                        <div class="status-indicator"></div>
+                        <span>System Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="video-container">
+                <video id="videoPlayer" controls>
+                    <source src="videos/overview.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content contact-modal-content">
+            <span class="close-modal contact-close">&times;</span>
+            <div class="contact-modal-header">
+                <div class="contact-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2>Get in Touch</h2>
+                <p>Connect with our team for support and inquiries</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Name</span>
+                        <span class="contact-value">D. Balachandhar</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Phone</span>
+                        <a href="tel:+916369373635" class="contact-value">+91 6369373635</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:balachandhar2005@gmail.com" class="contact-value">balachandhar2005@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-actions">
+                <a href="tel:+916369373635" class="contact-action-btn primary">
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </a>
+                <a href="mailto:balachandhar2005@gmail.com" class="contact-action-btn secondary">
+                    <i class="fas fa-envelope"></i>
+                    Send Email
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Value Proposition Section -->
+    <section class="value-props">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why SmartDrip?</h2>
+                <p class="section-subtitle">Transforming IV therapy through intelligent monitoring</p>
+            </div>
+            <div class="prop-cards">
+                <div class="prop-card">
+                    <div class="prop-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Enhanced Patient Safety</h3>
+                    <p>Real-time monitoring reduces medication errors and complications</p>
+                </div>
+                <div class="prop-card">
+                    <div class="prop-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Clinical Efficiency</h3>
+                    <p>Automated documentation saves nurses 30+ minutes per shift</p>
+                </div>
+                <div class="prop-card">
+                    <div class="prop-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Improved Outcomes</h3>
+                    <p>Data-driven insights for better treatment decisions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Integration Section -->
+    <section class="integration-showcase">
+        <div class="container">
+            <div class="integration-content">
+                <h2>Seamless Hospital Integration</h2>
+                <p>SmartDrip connects directly with your existing clinical systems for unified patient data</p>
+                <ul class="integration-features">
+                    <li><i class="fas fa-check-circle"></i> EMR/EHR compatibility</li>
+                    <li><i class="fas fa-check-circle"></i> Nursing station dashboards</li>
+                    <li><i class="fas fa-check-circle"></i> Real-time mobile alerts</li>
+                </ul>
+            </div>
+            <div class="integration-visual">
+                <div class="system-node">
+                    <i class="fas fa-laptop-medical"></i>
+                    <span>EMR System</span>
+                </div>
+                <div class="connection-arrow"></div>
+                <div class="system-node primary">
+                    <img src="images/logoo.jpg" alt="SmartDrip">
+                    <span>SmartDrip</span>
+                </div>
+                <div class="connection-arrow"></div>
+                <div class="system-node">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Alerts</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Evidence Modal -->
+    <div id="evidenceModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal">&times;</span>
+            <div class="evidence-header">
+                <h2>Clinical Evidence</h2>
+                <p>Research-backed results from hospitals using SmartDrip</p>
+            </div>
+            <div class="evidence-grid">
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>42% Fewer Errors</h3>
+                    <p>Randomized trial showed significant reduction in IV medication errors compared to standard practice.</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>35 Minutes Saved</h3>
+                    <p>Nurses saved an average of 35 minutes per shift with automated documentation.</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Improved Outcomes</h3>
+                    <p>Patients experienced 28% fewer complications related to IV therapy.</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="evidence-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <h3>89% Satisfaction</h3>
+                    <p>Nursing staff reported high satisfaction with the SmartDrip system.</p>
+                </div>
+            </div>
+            <div class="evidence-footer">
+                <a href="#" class="btn-portal">
+                    <i class="fas fa-download"></i> Download Full Report
+                </a>
+                <a href="#" class="btn-portal secondary">
+                    <i class="fas fa-book"></i> View Case Studies
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Clinical Evidence Modal Styles */
+        .evidence-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #4a90e2, #5e72e4);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .evidence-header h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .evidence-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .evidence-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .evidence-icon {
+            font-size: 2rem;
+            color: #4a90e2;
+            margin-bottom: 15px;
+        }
+        
+        .evidence-item h3 {
+            margin: 0 0 10px;
+            color: #2d3748;
+        }
+        
+        .evidence-item p {
+            margin: 0;
+            color: #718096;
+        }
+        
+        .evidence-footer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .evidence-footer .btn-portal {
+            padding: 12px 25px;
+            width: auto;
+        }
+        
+        .evidence-footer .secondary {
+            background: white;
+            color: #4a90e2;
+            border: 1px solid #4a90e2;
+        }
+    </style>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Clinical Evidence Modal Functionality
+        const evidenceModal = document.getElementById("evidenceModal");
+        const evidenceBtn = document.querySelector(".secondary-cta");
+        const closeBtn = evidenceModal.querySelector(".close-modal");
+
+        if (evidenceBtn) {
+            evidenceBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                evidenceModal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", function() {
+                evidenceModal.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+        }
+
+        evidenceModal.addEventListener("click", function(e) {
+            if (e.target === evidenceModal) {
+                evidenceModal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        });
+        // Nurse Portal Modal Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const portalBtn = document.getElementById('nursePortalBtn');
+            const portalModal = document.getElementById('nursePortalModal');
+            const closePortal = document.querySelector('.close-portal');
+            const portalTabs = document.querySelectorAll('.portal-tab');
+            const portalForms = document.querySelectorAll('.portal-form');
+            const switchToLogin = document.querySelector('.switch-to-login');
+            
+            // Open modal
+            if (portalBtn) {
+                portalBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    portalModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+            
+            // Close modal
+            if (closePortal) {
+                closePortal.addEventListener('click', function() {
+                    portalModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+            }
+            
+            // Click outside to close
+            portalModal.addEventListener('click', function(e) {
+                if (e.target === portalModal) {
+                    portalModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Tab switching
+            portalTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    portalTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all forms
+                    portalForms.forEach(form => form.classList.remove('active'));
+                    // Show corresponding form
+                    const tabName = this.getAttribute('data-tab');
+                    document.getElementById(`portal${tabName.charAt(0).toUpperCase() + tabName.slice(1)}Form`).classList.add('active');
+                });
+            });
+            
+            // Switch to login from signup footer
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    portalTabs.forEach(t => t.classList.remove('active'));
+                    portalForms.forEach(form => form.classList.remove('active'));
+                    
+                    document.querySelector('.portal-tab[data-tab="login"]').classList.add('active');
+                    document.getElementById('portalLoginForm').classList.add('active');
+                });
+            }
+            
+            // Form submission
+            const forms = document.querySelectorAll('#portalLoginForm, #portalSignupForm');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Show loading state
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // Show success message (in real app, handle response)
+                        alert('Success! In a real app, this would redirect or show success message');
+                    }, 1500);
+                });
+            });
+
+            // Video Modal Functionality
+            const modal = document.getElementById("videoModal");
+            const watchOverviewBtn = document.querySelector(".primary-cta");
+            const closeBtn = document.querySelector(".close-modal");
+            const videoPlayer = document.getElementById("videoPlayer");
+
+            if (watchOverviewBtn) {
+                watchOverviewBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    modal.style.display = "block";
+                    videoPlayer.load();
+                    videoPlayer.play();
+                    document.body.style.overflow = "hidden";
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener("click", () => {
+                    modal.style.display = "none";
+                    videoPlayer.pause();
+                    videoPlayer.currentTime = 0;
+                    document.body.style.overflow = "auto";
+                });
+            }
+
+            if (modal) {
+                window.addEventListener("click", (event) => {
+                    if (event.target === modal) {
+                        modal.style.display = "none";
+                        videoPlayer.pause();
+                        videoPlayer.currentTime = 0;
+                        document.body.style.overflow = "auto";
+                    }
+                });
+            }
+
+            // Contact Modal Functionality
+            const contactModal = document.getElementById("contactModal");
+            const contactTrigger = document.querySelector(".contact-modal-trigger");
+            const contactCloseBtn = document.querySelector(".contact-close");
+
+            if (contactTrigger) {
+                contactTrigger.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    contactModal.style.display = "block";
+                    document.body.style.overflow = "hidden";
+                });
+            }
+
+            if (contactCloseBtn) {
+                contactCloseBtn.addEventListener("click", () => {
+                    contactModal.style.display = "none";
+                    document.body.style.overflow = "auto";
+                });
+            }
+
+            if (contactModal) {
+                window.addEventListener("click", (event) => {
+                    if (event.target === contactModal) {
+                        contactModal.style.display = "none";
+                        document.body.style.overflow = "auto";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

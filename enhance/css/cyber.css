@@ -1,0 +1,20 @@
+/* Cyber Logo Styles */
+.cyber-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cyber-logo img {
+  height: 40px;
+  filter: 
+    drop-shadow(0 0 5px #00fffc)
+    drop-shadow(0 0 10px #00ff9d);
+  animation: logo-pulse 4s infinite;
+}
+
+@keyframes logo-pulse {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.8; transform: scale(1); }
+}

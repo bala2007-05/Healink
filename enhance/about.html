@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SmartDrip</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="medical-navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="images/logoo.jpg" alt="SmartDrip" class="logo-icon">
+                <span class="brand-name">SmartDrip</span>
+                <span class="brand-tagline">Medical Technologies</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="technology.html">Technology</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="#" class="contact-modal-trigger">Contact Us</a>
+                <a href="demo-request.html" class="nav-cta" style="
+                    background: linear-gradient(135deg, #e17055, #ff7675);
+                    color: white;
+                    padding: 12px 25px;
+                    border-radius: 30px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: all 0.3s;
+                    font-weight: 600;
+                    box-shadow: 0 4px 15px rgba(225, 112, 85, 0.3);
+                    border: none;
+                ">Request Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Our Mission</h1>
+                <p class="hero-subtitle">Making IV Drip Monitoring Smarter, Safer, and Faster</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Content -->
+    <section class="mission-content">
+        <div class="container">
+            <div class="mission-intro">
+                <p>We believe every patient deserves precise, timely, and safe treatment—without delays or human error. That's why we created the Automated Smart IV Drip Monitoring System: a reliable, IoT-powered solution that watches over IV drips so nurses and doctors can focus on care, not constant checks.</p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card how-it-works">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h2>How It Works</h2>
+                    </div>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-microchip"></i>
+                            <span><strong>Smart Sensors</strong> track IV drip flow using weight and pressure.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-bell"></i>
+                            <span><strong>Real-Time Alerts</strong> via SMS and buzzer if a bag is empty, blocked, or flowing backward.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-shield-alt"></i>
+                            <span><strong>Proactive Intervention</strong> to prevent over/under-infusion and critical delays.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mission-card why-it-matters">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h2>Why It Matters</h2>
+                    </div>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <i class="fas fa-user-injured"></i>
+                            <div>
+                                <h4>For Patients</h4>
+                                <p>Safer, more accurate treatment.</p>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <i class="fas fa-hospital"></i>
+                            <div>
+                                <h4>For Hospitals</h4>
+                                <p>Reduced manual workload and faster response times.</p>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h4>For Communities</h4>
+                                <p>Affordable tech that works in big hospitals or small rural clinics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-card our-edge">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h2>Our Edge</h2>
+                    </div>
+                    <ul class="edge-list">
+                        <li>
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Affordable, scalable design.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-hospital-user"></i>
+                            <span>Works in real-world hospital conditions.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Ready for deployment after successful prototype testing (TRL 5–6).</span>
+                        </li>
+                    </ul>
+                </div>
+
+
+                         </div>
+         </div>
+     </section>
+ 
+     <!-- Team Section -->
+     <section class="team-section">
+         <div class="container">
+             <div class="section-header">
+                 <h2>Our Team</h2>
+                 <p class="section-subtitle">Meet the minds behind SmartDrip</p>
+             </div>
+             <div class="team-grid">
+                 <div class="team-member">
+                     <div class="member-photo" onclick="openImageModal('images/team.jpg', 'D. Balachandhar')">
+                         <img src="images/team.jpg" alt="D. Balachandhar">
+                         <div class="photo-overlay">
+                             <i class="fas fa-expand"></i>
+                         </div>
+                     </div>
+                     <div class="member-info">
+                         <h3>D. Balachandhar</h3>
+                         <p class="member-role">Lead Developer & Founder</p>
+                         <p class="member-description">Passionate about creating innovative healthcare solutions that make a real difference in patient care.</p>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+ 
+     <!-- Contact Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content contact-modal-content">
+            <span class="close-modal contact-close">&times;</span>
+            <div class="contact-modal-header">
+                <div class="contact-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2>Get In Touch</h2>
+                <p>Ready to revolutionize your IV monitoring?</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Name</span>
+                        <span class="contact-value">D. Balachandhar</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Phone</span>
+                        <a href="tel:+916369373635" class="contact-value">+91 6369373635</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:balachandhar2005@gmail.com" class="contact-value">balachandhar2005@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-actions">
+                <a href="tel:+916369373635" class="contact-action-btn primary">
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </a>
+                <a href="mailto:balachandhar2005@gmail.com" class="contact-action-btn secondary">
+                    <i class="fas fa-envelope"></i>
+                    Send Email
+                </a>
+            </div>
+        </div>
+         </div>
+
+     <!-- Image Modal -->
+     <div id="imageModal" class="modal image-modal">
+         <div class="modal-content image-modal-content">
+             <span class="close-modal image-close">&times;</span>
+             <div class="image-container">
+                 <img id="modalImage" src="" alt="">
+                 <div class="image-caption">
+                     <h3 id="modalCaption"></h3>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+     <script src="js/main.js"></script>
+ </body>
+ </html>

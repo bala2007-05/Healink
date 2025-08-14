@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Demo - SmartDrip</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/demo-form.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="medical-navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="images/logoo.jpg" alt="SmartDrip" class="logo-icon">
+                <span class="brand-name">SmartDrip</span>
+                <span class="brand-tagline">Medical Technologies</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="technology.html">Technology</a>
+                <a href="about.html">About Us</a>
+                <a href="#" class="contact-modal-trigger">Contact Us</a>
+                <a href="demo-request.html" class="nav-cta active" style="
+                    background: linear-gradient(135deg, #e17055, #ff7675);
+                    color: white;
+                    padding: 12px 25px;
+                    border-radius: 30px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: all 0.3s;
+                    font-weight: 600;
+                    box-shadow: 0 4px 15px rgba(225, 112, 85, 0.3);
+                    border: none;
+                ">Request Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="demo-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Request a Demo</h1>
+                <p class="hero-subtitle">Experience SmartDrip's intelligent IV monitoring system firsthand</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>30-minute session</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-video"></i>
+                        <span>Virtual or On-site</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Customized for your needs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Request Form -->
+    <section class="demo-form-section">
+        <div class="container">
+            <div class="form-container">
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>Personal Info</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>Demo Preferences</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>Use Case Details</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span>Budget Context</span>
+                    </div>
+                    <div class="progress-step" data-step="5">
+                        <div class="step-number">5</div>
+                        <span>Review & Submit</span>
+                    </div>
+                </div>
+
+                <!-- Form Steps -->
+                <form id="demoForm" class="demo-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="step-header">
+                            <h2>Personal & Organization Details</h2>
+                            <p>Tell us about yourself and your organization</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="designation">Designation / Role *</label>
+                                <select id="designation" name="designation" required>
+                                    <option value="">Select your role</option>
+                                    <option value="nurse">Nurse</option>
+                                    <option value="doctor">Doctor</option>
+                                    <option value="admin">Administrator</option>
+                                    <option value="biomedical">Biomedical Engineer</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="organization">Organization / Hospital Name *</label>
+                                <input type="text" id="organization" name="organization" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department">
+                                    <option value="">Select department</option>
+                                    <option value="icu">ICU</option>
+                                    <option value="general">General Ward</option>
+                                    <option value="emergency">Emergency</option>
+                                    <option value="operation">Operation Theater</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Work Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mobile">Mobile Number *</label>
+                                <input type="tel" id="mobile" name="mobile" required>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="address">Hospital Address *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Demo Preferences -->
+                    <div class="form-step" data-step="2">
+                        <div class="step-header">
+                            <h2>Demo Requirements</h2>
+                            <p>How would you like to experience SmartDrip?</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Preferred Demo Mode *</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="demoMode" value="virtual" required>
+                                        <div class="radio-custom">
+                                            <i class="fas fa-video"></i>
+                                            <div>
+                                                <strong>Virtual / Online Demo</strong>
+                                                <span>Interactive session via video call</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="demoMode" value="onsite" required>
+                                        <div class="radio-custom">
+                                            <i class="fas fa-hospital"></i>
+                                            <div>
+                                                <strong>On-Site Demo</strong>
+                                                <span>Physical demonstration at your facility</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="demoDate">Preferred Demo Date *</label>
+                                <input type="date" id="demoDate" name="demoDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="demoTime">Preferred Demo Time *</label>
+                                <select id="demoTime" name="demoTime" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="deviceCount">Number of Devices to Demonstrate</label>
+                                <select id="deviceCount" name="deviceCount">
+                                    <option value="1">1 Device</option>
+                                    <option value="2">2 Devices</option>
+                                    <option value="3">3+ Devices</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width" id="onsiteLocationGroup" style="display: none;">
+                                <label for="onsiteLocation">Location for On-Site Demo</label>
+                                <input type="text" id="onsiteLocation" name="onsiteLocation" placeholder="Specific ward, room, or area">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="demoWard">Ward/Unit for Demonstration</label>
+                                <input type="text" id="demoWard" name="demoWard" placeholder="e.g., ICU, General Ward">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Use Case Details -->
+                    <div class="form-step" data-step="3">
+                        <div class="step-header">
+                            <h2>Use Case Details</h2>
+                            <p>Help us tailor the demo to your specific needs</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Purpose of the Demo *</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="purpose" value="patient-safety">
+                                        <div class="checkbox-custom">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Patient Safety & Monitoring Improvement</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="purpose" value="workflow">
+                                        <div class="checkbox-custom">
+                                            <i class="fas fa-tasks"></i>
+                                            <span>Nurse Workflow Optimization</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="purpose" value="alerts">
+                                        <div class="checkbox-custom">
+                                            <i class="fas fa-bell"></i>
+                                            <span>Emergency Alerts in Nurse Station (Bluetooth Speaker)</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="purpose" value="remote">
+                                        <div class="checkbox-custom">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>Remote Monitoring & Notifications</span>
+                                        </div>
+                                    </label>
+                                    <label class="checkbox-option">
+                                        <input type="checkbox" name="purpose" value="integration">
+                                        <div class="checkbox-custom">
+                                            <i class="fas fa-plug"></i>
+                                            <span>Integration with Existing Systems</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="features">Specific Features of Interest</label>
+                                <textarea id="features" name="features" rows="3" placeholder="Tell us about specific features you'd like to see demonstrated..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bedCount">Number of Beds/Wards Potentially Covered</label>
+                                <input type="number" id="bedCount" name="bedCount" min="1" placeholder="e.g., 50">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Any Existing IV Monitoring System?</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="existingSystem" value="yes">
+                                        <span>Yes</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="existingSystem" value="no">
+                                        <span>No</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width" id="existingSystemGroup" style="display: none;">
+                                <label for="existingSystemDetails">Please specify existing system</label>
+                                <input type="text" id="existingSystemDetails" name="existingSystemDetails" placeholder="Name and details of your current system">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Budget Context -->
+                    <div class="form-step" data-step="4">
+                        <div class="step-header">
+                            <h2>Funding & Decision Context</h2>
+                            <p>Help us understand your decision-making process</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="decisionRole">Decision-Making Role *</label>
+                                <select id="decisionRole" name="decisionRole" required>
+                                    <option value="">Select your role</option>
+                                    <option value="final">Final Decision Maker</option>
+                                    <option value="recommender">Recommender</option>
+                                    <option value="influencer">Influencer</option>
+                                    <option value="research">Research Stage Only</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget">Estimated Budget for Implementation</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select budget range</option>
+                                    <option value="under-50k">Under ₹50,000</option>
+                                    <option value="50k-100k">₹50,000 - ₹100,000</option>
+                                    <option value="100k-250k">₹100,000 - ₹250,000</option>
+                                    <option value="250k-500k">₹250,000 - ₹500,000</option>
+                                    <option value="over-500k">Over ₹500,000</option>
+                                    <option value="not-sure">Not sure yet</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fundingType">Funding Type Considered</label>
+                                <select id="fundingType" name="fundingType">
+                                    <option value="">Select funding type</option>
+                                    <option value="equity">Equity</option>
+                                    <option value="debt">Debt</option>
+                                    <option value="grant">Grant</option>
+                                    <option value="not-decided">Not Yet Decided</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="timeline">Implementation Timeline</label>
+                                <select id="timeline" name="timeline">
+                                    <option value="">Select timeline</option>
+                                    <option value="immediate">Immediate (Within 3 months)</option>
+                                    <option value="short-term">Short-term (3-6 months)</option>
+                                    <option value="medium-term">Medium-term (6-12 months)</option>
+                                    <option value="long-term">Long-term (1+ years)</option>
+                                    <option value="evaluation">Still evaluating</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review & Submit -->
+                    <div class="form-step" data-step="5">
+                        <div class="step-header">
+                            <h2>Review & Submit</h2>
+                            <p>Please review your information before submitting</p>
+                        </div>
+                        
+                        <div class="review-summary">
+                            <div class="review-section">
+                                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                                <div class="review-content" id="personalReview"></div>
+                            </div>
+                            
+                            <div class="review-section">
+                                <h3><i class="fas fa-calendar"></i> Demo Preferences</h3>
+                                <div class="review-content" id="demoReview"></div>
+                            </div>
+                            
+                            <div class="review-section">
+                                <h3><i class="fas fa-cogs"></i> Use Case Details</h3>
+                                <div class="review-content" id="useCaseReview"></div>
+                            </div>
+                            
+                            <div class="review-section">
+                                <h3><i class="fas fa-chart-line"></i> Budget Context</h3>
+                                <div class="review-content" id="budgetReview"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="checkbox-option">
+                                <input type="checkbox" id="consent" name="consent" required>
+                                <div class="checkbox-custom">
+                                    <i class="fas fa-check"></i>
+                                    <span>I agree that my information will be used to schedule and conduct the demo. *</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="prevBtn" style="display: none;">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn-primary" id="nextBtn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn-submit" id="submitBtn" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="modal-content contact-modal-content">
+            <span class="close-modal contact-close">&times;</span>
+            <div class="contact-modal-header">
+                <div class="contact-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2>Get In Touch</h2>
+                <p>Ready to revolutionize your IV monitoring?</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Name</span>
+                        <span class="contact-value">D. Balachandhar</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Phone</span>
+                        <a href="tel:+916369373635" class="contact-value">+91 6369373635</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:balachandhar2005@gmail.com" class="contact-value">balachandhar2005@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-actions">
+                <a href="tel:+916369373635" class="contact-action-btn primary">
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </a>
+                <a href="mailto:balachandhar2005@gmail.com" class="contact-action-btn secondary">
+                    <i class="fas fa-envelope"></i>
+                    Send Email
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/demo-form.js"></script>
+</body>
+</html>
